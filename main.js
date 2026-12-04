@@ -62,7 +62,12 @@ let lastFocus = null;
 function openModal(c, section, trigger) {
   if (!modal) return;
   lastFocus = trigger || null;
-  $("#m-kicker").textContent = section.title.replace(/\.$/, "");
+  const all = SECTIONS.flatMap((s) => s.items);
+  const no = all.findIndex((x) => x.id === c.id) + 1;
+  const si = SECTIONS.indexOf(section) + 1;
+  $("#m-no").textContent = `#${String(no).padStart(3, "0")}`;
+  $("#m-date").textContent = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+  $("#m-kicker").textContent = `Chapter 0${si} · ${section.title.replace(/\.$/, "")}`;
   $("#m-title").textContent = c.name;
   $("#m-id").textContent = c.id;
   $("#m-body").textContent = c.detail;
@@ -322,7 +327,7 @@ observeReveals();
     hubs.forEach((h, i) => {
       h.x = lay[i][0] * W;
       h.y = lay[i][1] * H;
-      h.r = (h.s.items.length <= 2 ? 62 : h.s.items.length <= 6 ? 105 : 140) * k;
+      h.r = (h.s.items.length <= 2 ? 72 : h.s.items.length <= 6 ? 118 : 160) * k;
     });
   }
   resize();
@@ -381,6 +386,103 @@ observeReveals();
     }
   }
 
+  const LH = 26;
+  const PAD = 10;
+  function pill(x, y, w, h, fill, stroke) {
+    const r = h / 2;
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+    ctx.fillStyle = fill;
+    ctx.fill();
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  }
+
+  // Labels are drawn last, on solid pills, pushed apart so they never overlap.
+  function drawLabels(active) {
+    const items = [];
+    hubs.forEach((h) => {
+      const text = `0${h.i + 1} ${h.s.tag.toUpperCase()}`;
+      ctx.font = "700 11px 'Space Mono', monospace";
+      const w = ctx.measureText(text).width + PAD * 2;
+      items.push({
+        kind: "hub", text, w, h: LH, fixed: true,
+        x: clamp(h.x - w / 2, 6, W - w - 6),
+        y: clamp(h.y - 24 - LH, 6, H - LH - 6),
+        ax: h.x, ay: h.y,
+        alpha: active < 0 || h.i === active ? 1 : 0.25,
+      });
+    });
+
+    const list = hoverNode ? [hoverNode] : active >= 0 ? nodes.filter((n) => n.si === active) : [];
+    list.forEach((n) => {
+      const hov = n === hoverNode;
+      ctx.font = `${hov ? 700 : 500} ${hov ? 14 : 13}px 'Space Grotesk', sans-serif`;
+      const w = ctx.measureText(n.c.name).width + PAD * 2;
+      const side = n.x >= hubs[n.si].x ? 1 : -1;
+      const off = (n.c.big ? 7 : 5) + 16;
+      items.push({
+        kind: "node", hov, text: n.c.name, w, h: LH, fixed: hov,
+        x: clamp(side > 0 ? n.x + off : n.x - off - w, 6, W - w - 6),
+        y: clamp(n.y - LH / 2, 6, H - LH - 6),
+        ax: n.x, ay: n.y, alpha: 1,
+      });
+    });
+
+    for (let pass = 0; pass < 10; pass++) {
+      for (let i = 0; i < items.length; i++) {
+        for (let j = i + 1; j < items.length; j++) {
+          const a = items[i], b = items[j];
+          const ox = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x);
+          const oy = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y) + 4;
+          if (ox <= 0 || oy <= 0) continue;
+          const dir = b.y + b.h / 2 >= a.y + a.h / 2 ? 1 : -1;
+          if (!b.fixed && !a.fixed) {
+            b.y += (oy / 2) * dir;
+            a.y -= (oy / 2) * dir;
+          } else if (!b.fixed) {
+            b.y += oy * dir;
+          } else if (!a.fixed) {
+            a.y -= oy * dir;
+          }
+          a.y = clamp(a.y, 6, H - LH - 6);
+          b.y = clamp(b.y, 6, H - LH - 6);
+        }
+      }
+    }
+
+    items.forEach((it) => {
+      ctx.globalAlpha = it.alpha;
+      if (it.kind === "node") {
+        const cy = it.y + it.h / 2;
+        const ex = it.ax < it.x ? it.x : it.x + it.w;
+        ctx.strokeStyle = "rgba(255,255,255,0.4)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(it.ax, it.ay);
+        ctx.lineTo(ex, cy);
+        ctx.stroke();
+      }
+      const solid = it.kind === "node" && it.hov;
+      pill(it.x, it.y, it.w, it.h, solid ? "#f1f1ec" : "rgba(0,0,0,0.92)", solid ? "#f1f1ec" : "rgba(255,255,255,0.55)");
+      ctx.fillStyle = solid ? "#000" : "#fff";
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.font =
+        it.kind === "hub"
+          ? "700 11px 'Space Mono', monospace"
+          : `${it.hov ? 700 : 500} ${it.hov ? 14 : 13}px 'Space Grotesk', sans-serif`;
+      ctx.fillText(it.text, it.x + PAD, it.y + it.h / 2 + 0.5);
+    });
+    ctx.globalAlpha = 1;
+    ctx.textBaseline = "alphabetic";
+  }
   function frame(t) {
     requestAnimationFrame(frame);
     if (!visible) return;
@@ -389,7 +491,7 @@ observeReveals();
     // targets
     for (const n of nodes) {
       const h = hubs[n.si];
-      const spread = n.n <= 2 ? 0.8 : 0.5 + (n.ii % 3) * 0.24;
+      const spread = n.n <= 2 ? 0.85 : 0.6 + (n.ii % 3) * 0.22;
       const ang = (n.ii / n.n) * Math.PI * 2 + n.si * 0.9;
       let bx = h.x + Math.cos(ang) * h.r * spread;
       let by = h.y + Math.sin(ang) * h.r * spread;
@@ -450,9 +552,6 @@ observeReveals();
       ctx.beginPath();
       ctx.arc(h.x, h.y, 5, 0, Math.PI * 2);
       ctx.fill();
-      ctx.font = "700 11px 'Space Mono', monospace";
-      ctx.textAlign = "center";
-      ctx.fillText(`0${h.i + 1} ${h.s.tag.toUpperCase()}`, h.x, h.y - 28);
     }
 
     // nodes
@@ -471,15 +570,9 @@ observeReveals();
         ctx.arc(n.x, n.y, r + 7 + n.h * 4, 0, Math.PI * 2);
         ctx.stroke();
       }
-      const show = n === hoverNode || (active === n.si && a === 1);
-      if (show) {
-        ctx.font = `${n === hoverNode ? 600 : 500} ${n === hoverNode ? 15 : 12}px 'Space Grotesk', sans-serif`;
-        const right = n.x < W - 230;
-        ctx.textAlign = right ? "left" : "right";
-        ctx.fillText(n.c.name, n.x + (right ? 1 : -1) * (r + 14), n.y + 4);
-      }
     }
     ctx.globalAlpha = 1;
+    drawLabels(active);
   }
   requestAnimationFrame(frame);
 })();

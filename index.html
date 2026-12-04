@@ -36,6 +36,7 @@
           >GitHub ↗</a
         >
         <a href="about.html">About</a>
+        <a class="hide-s" href="#credits">Contact</a>
       </nav>
     </header>
 
@@ -332,10 +333,11 @@
           <div><dt>Design &amp; build</dt><dd>Alen</dd></div>
           <div><dt>Platform</dt><dd>Salesforce B2B Commerce on Experience Cloud (LWR)</dd></div>
           <div><dt>Type</dt><dd>Space Grotesk, Instrument Serif, Space Mono</dd></div>
+          <div><dt>Contact</dt><dd><a class="ulink" href="https://www.linkedin.com/in/alen-varghese-54702b229" target="_blank" rel="noopener">LinkedIn ↗</a></dd></div>
           <div><dt>License</dt><dd>MIT</dd></div>
         </dl>
         <footer class="foot mono">
-          <span>© <span id="yr">2026</span> Alen</span>
+          <span class="foot-l">© <span id="yr">2026</span> Alen <a class="in-link" href="https://www.linkedin.com/in/alen-varghese-54702b229" target="_blank" rel="noopener" aria-label="Alen Varghese on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11.5H3V9.75Zm6.5 0h3.83v1.57h.05c.53-1 1.84-2.07 3.78-2.07 4.04 0 4.79 2.66 4.79 6.12v5.88h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75v5.29h-4V9.75Z"/></svg></a></span>
           <span>Independent open-source project · not affiliated with Salesforce</span>
         </footer>
       </section>
@@ -343,31 +345,51 @@
 
     <div class="modal" id="modal" hidden>
       <div class="modal-backdrop" data-close></div>
-      <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="m-title">
-        <button class="sheet-close" type="button" data-close aria-label="Close">×</button>
-        <p class="mono m-kicker" id="m-kicker"></p>
-        <h2 id="m-title"></h2>
-        <p class="mono m-id" id="m-id"></p>
-        <p class="m-body" id="m-body"></p>
-        <dl class="m-meta">
-          <div><dt class="mono">Drop on</dt><dd id="m-drop"></dd></div>
-          <div><dt class="mono">Backed by</dt><dd id="m-backed"></dd></div>
-        </dl>
-        <ol class="m-steps">
-          <li>Open your site in <b>Experience Builder</b></li>
-          <li>Search <b id="m-search"></b></li>
-          <li>Drag onto the page → <b>Publish</b></li>
-        </ol>
-        <a
-          class="btn"
-          href="https://github.com/Alen983/Salesforce-b2b-commerce-components"
-          target="_blank"
-          rel="noopener"
-          >View source on GitHub ↗</a
-        >
+      <div class="sheet receipt" role="dialog" aria-modal="true" aria-labelledby="m-title">
+        <div class="r-in">
+          <button class="sheet-close" type="button" data-close aria-label="Close">×</button>
+          <header class="rc-head">
+            <p class="rc-brand">Alen</p>
+            <p class="rc-sub">B2B Commerce Components</p>
+            <p class="rc-sub">Open-source pack · v1.0.0</p>
+          </header>
+          <p class="rc-rule"></p>
+          <div class="rc-meta">
+            <span>Receipt <b id="m-no">#001</b></span>
+            <span id="m-date"></span>
+          </div>
+          <p class="rc-meta"><span id="m-kicker"></span></p>
+          <p class="rc-rule"></p>
+          <h2 id="m-title"></h2>
+          <p class="rc-id" id="m-id"></p>
+          <p class="m-body" id="m-body"></p>
+          <p class="rc-rule"></p>
+          <dl class="rc-lines">
+            <div><dt>Drop on</dt><dd id="m-drop"></dd></div>
+            <div><dt>Backed by</dt><dd id="m-backed"></dd></div>
+            <div><dt>License</dt><dd>MIT</dd></div>
+          </dl>
+          <p class="rc-rule"></p>
+          <ol class="rc-steps">
+            <li>Open your site in <b>Experience Builder</b></li>
+            <li>Search <b id="m-search"></b></li>
+            <li>Drag onto the page → <b>Publish</b></li>
+          </ol>
+          <p class="rc-rule solid"></p>
+          <div class="rc-total"><span>Total</span><b>$0.00</b></div>
+          <p class="rc-note">Paid in full · open source</p>
+          <div class="rc-barcode" aria-hidden="true"></div>
+          <p class="rc-thanks">* Thank you, drop it in *</p>
+          <a
+            class="btn"
+            href="https://github.com/Alen983/Salesforce-b2b-commerce-components"
+            target="_blank"
+            rel="noopener"
+            >View source on GitHub ↗</a
+          >
+        </div>
       </div>
     </div>
-
     <script src="data.js"></script>
     <script src="main.js"></script>
   </body>
