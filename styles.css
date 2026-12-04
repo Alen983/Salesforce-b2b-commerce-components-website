@@ -1,13 +1,15 @@
 :root {
-  --bg: #000;
-  --light: #f5f5f7;
-  --dark: #111214;
-  --ink: #0a0a0a;
-  --line: rgba(255, 255, 255, 0.09);
-  --radius: 32px;
-  --gap: 14px;
+  --bg: #ebe9e4;
+  --ink: #0b0b0b;
+  --white: #fff;
+  --orange: #ff6f0f;
+  --orange-ink: #0b0b0b;
+  --muted: #5c5a55;
+  --radius: 28px;
+  --gap: 12px;
   --row: 170px;
   --font: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
@@ -25,11 +27,16 @@ html {
 body {
   margin: 0;
   background: var(--bg);
-  color: #fff;
+  color: var(--ink);
   font-family: var(--font);
   line-height: 1.4;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+}
+
+::selection {
+  background: var(--orange);
+  color: #000;
 }
 
 body.modal-open {
@@ -41,6 +48,10 @@ a {
   text-decoration: none;
 }
 
+b {
+  font-weight: 500;
+}
+
 /* ---------- cursor ripple ---------- */
 #ripple {
   position: fixed;
@@ -49,7 +60,6 @@ a {
   height: 100vh;
   pointer-events: none;
   z-index: 100;
-  mix-blend-mode: difference;
 }
 
 @media (pointer: coarse) {
@@ -58,12 +68,42 @@ a {
   }
 }
 
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.25rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--orange);
+  color: var(--orange-ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.3s var(--ease), background 0.2s, color 0.2s;
+}
+
+.btn:hover {
+  background: #fff;
+  transform: translateY(-2px);
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+
+.btn .arr {
+  transition: transform 0.35s var(--ease);
+}
+
+.btn:hover .arr {
+  transform: translate(3px, -3px);
+}
+
 /* ---------- nav ---------- */
 .nav-wrap {
   position: sticky;
   top: 0;
   z-index: 50;
-  padding: 16px 0 0;
+  padding: 14px 0 0;
 }
 
 .nav {
@@ -73,37 +113,31 @@ a {
   grid-template-columns: auto 1fr auto;
   align-items: center;
   gap: 1.25rem;
-  padding: 0.55rem 0.6rem 0.55rem 1.1rem;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  border-radius: 16px;
-  background: rgba(0, 0, 0, 0.55);
-  backdrop-filter: blur(18px) saturate(140%);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  padding: 0.5rem 0.55rem 0.5rem 1.3rem;
+  border-radius: 20px;
+  background: var(--ink);
+  color: #fff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
 }
 
 .logo {
-  display: inline-flex;
-  gap: 4px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.85rem;
+  line-height: 1;
+  letter-spacing: 0.005em;
+  padding-bottom: 3px;
+  transition: color 0.25s;
 }
 
-.logo-dot {
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: #fff;
-  transition: transform 0.4s var(--ease);
-}
-
-.logo:hover .logo-dot:first-child {
-  transform: translateX(-3px);
-}
-.logo:hover .logo-dot:last-child {
-  transform: translateX(3px);
+.logo:hover {
+  color: var(--orange);
 }
 
 .nav-links {
   display: flex;
   justify-content: center;
+  flex-wrap: wrap;
   gap: 0.2rem 1.5rem;
   font-size: 0.92rem;
   color: rgba(255, 255, 255, 0.72);
@@ -121,39 +155,44 @@ a {
   left: 0;
   right: 0;
   bottom: 0;
-  height: 1px;
-  background: #fff;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--orange);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.35s var(--ease);
 }
 
-.nav-links a:hover {
+.nav-links a:hover,
+.nav-links a[aria-current="page"] {
   color: #fff;
 }
-.nav-links a:hover::after {
+
+.nav-links a:hover::after,
+.nav-links a[aria-current="page"]::after {
   transform: scaleX(1);
 }
 
 .nav-cta {
-  padding: 0.6rem 1rem;
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  border-radius: 12px;
+  padding: 0.65rem 1.1rem;
+  border-radius: 14px;
+  background: var(--orange);
+  color: var(--orange-ink);
   font-size: 0.9rem;
-  font-weight: 500;
-  transition: background 0.25s, color 0.25s;
+  font-weight: 600;
+  transition: background 0.25s, transform 0.3s var(--ease);
 }
 
 .nav-cta:hover {
   background: #fff;
-  color: #000;
+  transform: translateY(-1px);
 }
 
 /* ---------- layout ---------- */
 .wrap {
   width: min(1200px, calc(100% - 2rem));
   margin: 0 auto;
-  padding: 1.25rem 0 4rem;
+  padding: 1.1rem 0 4rem;
 }
 
 .grid {
@@ -196,15 +235,29 @@ a {
   }
 }
 
-.card.light {
-  background: var(--light);
-  color: var(--ink);
+.card.dark {
+  background: var(--ink);
+  color: #fff;
+  --fill: var(--orange);
+  --glow: rgba(255, 111, 15, 0.26);
+  --edge: rgba(255, 111, 15, 0.95);
 }
 
-.card.dark {
-  background: var(--dark);
-  color: #fff;
-  box-shadow: inset 0 0 0 1px var(--line);
+.card.light {
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06);
+  --fill: var(--ink);
+  --glow: rgba(255, 111, 15, 0.14);
+  --edge: rgba(255, 111, 15, 0.95);
+}
+
+.card.orange {
+  background: var(--orange);
+  color: var(--orange-ink);
+  --fill: var(--ink);
+  --glow: rgba(255, 255, 255, 0.34);
+  --edge: rgba(255, 255, 255, 0.95);
 }
 
 /* proximity spotlight that follows the pointer */
@@ -215,19 +268,7 @@ a {
   z-index: -1;
   opacity: 0;
   transition: opacity 0.4s;
-  background: radial-gradient(
-    340px circle at var(--mx) var(--my),
-    rgba(255, 255, 255, 0.14),
-    transparent 65%
-  );
-}
-
-.card.light::before {
-  background: radial-gradient(
-    340px circle at var(--mx) var(--my),
-    rgba(0, 0, 0, 0.07),
-    transparent 65%
-  );
+  background: radial-gradient(340px circle at var(--mx) var(--my), var(--glow), transparent 65%);
 }
 
 .card::after {
@@ -235,26 +276,14 @@ a {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  padding: 1px;
+  padding: 2px;
   pointer-events: none;
-  background: radial-gradient(
-    240px circle at var(--mx) var(--my),
-    rgba(255, 255, 255, 0.7),
-    transparent 70%
-  );
+  background: radial-gradient(240px circle at var(--mx) var(--my), var(--edge), transparent 70%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   opacity: 0;
   transition: opacity 0.4s;
-}
-
-.card.light::after {
-  background: radial-gradient(
-    240px circle at var(--mx) var(--my),
-    rgba(0, 0, 0, 0.55),
-    transparent 70%
-  );
 }
 
 .card:hover::before,
@@ -270,15 +299,11 @@ a.card {
 .card[role="button"]:hover,
 a.card:hover {
   transform: translateY(-4px) scale(1.012);
-  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
-}
-
-.card.light[role="button"]:hover {
-  box-shadow: 0 30px 70px rgba(255, 255, 255, 0.08);
+  box-shadow: 0 26px 50px rgba(0, 0, 0, 0.28);
 }
 
 .card:focus-visible {
-  outline: 2px solid #fff;
+  outline: 3px solid var(--orange);
   outline-offset: 3px;
 }
 
@@ -286,7 +311,11 @@ a.card:hover {
   font-size: 1.3rem;
   line-height: 1;
   font-weight: 500;
-  opacity: 0.85;
+}
+
+.card.dark .plus,
+.card.dark .comp-arrow {
+  color: var(--orange);
 }
 
 /* ---------- hero ---------- */
@@ -303,6 +332,10 @@ a.card:hover {
   font-weight: 700;
 }
 
+.hl {
+  color: var(--orange);
+}
+
 .hero-foot {
   display: flex;
   align-items: flex-end;
@@ -314,15 +347,14 @@ a.card:hover {
   margin: 0;
   max-width: 24rem;
   font-size: 0.98rem;
-  color: rgba(0, 0, 0, 0.62);
+  color: rgba(255, 255, 255, 0.68);
 }
 
 .underlink {
   white-space: nowrap;
   font-weight: 500;
   padding-bottom: 2px;
-  border-bottom: 1px solid currentColor;
-  transition: gap 0.3s;
+  border-bottom: 2px solid var(--orange);
 }
 
 .underlink span {
@@ -381,7 +413,7 @@ a.card:hover {
 .stat p {
   margin: 0.2rem 0 0;
   font-size: 0.9rem;
-  opacity: 0.6;
+  opacity: 0.65;
 }
 
 /* ---------- sections ---------- */
@@ -395,13 +427,14 @@ a.card:hover {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 0.75rem 2rem;
-  margin: 0 0 1.4rem 0.4rem;
+  margin: 0 0 1.3rem 0.4rem;
 }
 
 .sec-head .num {
   font-size: 0.8rem;
+  font-weight: 600;
   letter-spacing: 0.14em;
-  color: rgba(255, 255, 255, 0.45);
+  color: var(--orange);
   display: block;
   margin-bottom: 0.4rem;
 }
@@ -416,7 +449,7 @@ a.card:hover {
 .sec-head p {
   margin: 0;
   max-width: 24rem;
-  color: rgba(255, 255, 255, 0.55);
+  color: var(--muted);
   font-size: 1rem;
 }
 
@@ -433,6 +466,7 @@ a.card:hover {
 
 .comp-arrow {
   font-size: 1.15rem;
+  font-weight: 600;
   opacity: 0;
   transform: translate(-6px, 6px);
   transition: opacity 0.35s, transform 0.45s var(--ease);
@@ -460,7 +494,7 @@ a.card:hover {
 .comp-text p {
   margin: 0.4rem 0 0;
   font-size: 0.92rem;
-  opacity: 0.6;
+  opacity: 0.68;
   max-width: 22rem;
 }
 
@@ -470,6 +504,7 @@ a.card:hover {
   margin-top: 0;
   overflow: hidden;
   font-size: 0.72rem;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   opacity: 0;
@@ -482,8 +517,12 @@ a.card:hover {
 .comp:focus-visible .drop {
   max-height: 1.4rem;
   margin-top: 0.65rem;
-  opacity: 0.55;
+  opacity: 0.8;
   transform: none;
+}
+
+.card.dark .drop {
+  color: var(--orange);
 }
 
 .visual {
@@ -506,7 +545,7 @@ a.card:hover {
 .v-meter .bar {
   height: 10px;
   border-radius: 99px;
-  background: rgba(255, 255, 255, 0.12);
+  background: color-mix(in srgb, currentColor 16%, transparent);
   overflow: hidden;
 }
 
@@ -515,8 +554,7 @@ a.card:hover {
   height: 100%;
   width: var(--w, 60%);
   border-radius: 99px;
-  background: #fff;
-  transition: width 1s var(--ease);
+  background: var(--fill);
 }
 
 .v-meter .row {
@@ -524,31 +562,32 @@ a.card:hover {
   justify-content: space-between;
   margin-top: 0.55rem;
   font-size: 0.72rem;
-  opacity: 0.55;
+  opacity: 0.6;
 }
 
 .v-pill {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.45rem 0.8rem;
+  padding: 0.5rem 0.85rem;
   border-radius: 99px;
   font-size: 0.78rem;
-  font-weight: 500;
-  border: 1px solid currentColor;
+  font-weight: 600;
+  border: 1.5px solid currentColor;
 }
 
 .v-pill.fill {
-  background: currentColor;
+  border-color: transparent;
+  background: var(--fill);
 }
 
-.v-pill.fill b {
-  color: var(--dark);
-  font-weight: 500;
+.card.dark .v-pill.fill {
+  color: #0b0b0b;
 }
 
-.card.light .v-pill.fill b {
-  color: var(--light);
+.card.light .v-pill.fill,
+.card.orange .v-pill.fill {
+  color: #fff;
 }
 
 .v-stack {
@@ -568,10 +607,11 @@ a.card:hover {
   height: 10px;
   border-radius: 50%;
   background: currentColor;
-  opacity: 0.16;
+  opacity: 0.2;
 }
 
 .v-dots i.on {
+  background: var(--fill);
   opacity: 1;
 }
 
@@ -586,8 +626,7 @@ a.card:hover {
   width: 12px;
   height: var(--h);
   border-radius: 4px;
-  background: currentColor;
-  opacity: 0.85;
+  background: var(--fill);
   transform-origin: bottom;
   transition: transform 0.6s var(--ease);
 }
@@ -609,7 +648,7 @@ a.card:hover {
   width: 62px;
   padding: 0.5rem 0.55rem;
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.12);
   font-size: 0.7rem;
   line-height: 1.2;
 }
@@ -619,11 +658,11 @@ a.card:hover {
 }
 .v-tiers div:nth-child(2) {
   height: 82px;
-  background: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.22);
 }
 .v-tiers div:nth-child(3) {
   height: 106px;
-  background: #fff;
+  background: var(--orange);
   color: #000;
 }
 
@@ -641,7 +680,7 @@ a.card:hover {
 .v-clock span {
   padding: 0.5rem 0.55rem;
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.1);
+  background: color-mix(in srgb, currentColor 14%, transparent);
   font-size: 1rem;
   font-weight: 600;
 }
@@ -657,12 +696,12 @@ a.card:hover {
   height: 8px;
   border-radius: 99px;
   background: currentColor;
-  opacity: 0.2;
+  opacity: 0.22;
 }
 
 .v-rows i:nth-child(odd) {
   width: 100%;
-  opacity: 0.45;
+  opacity: 0.5;
 }
 .v-rows i:nth-child(3) {
   width: 70%;
@@ -671,51 +710,39 @@ a.card:hover {
 .v-tag {
   padding: 0.5rem 0.8rem;
   border-radius: 12px;
-  border: 1px dashed currentColor;
+  border: 1.5px dashed currentColor;
   font-size: 0.8rem;
-  opacity: 0.7;
-}
-
-.v-cardmini {
-  width: 84px;
-  padding: 8px;
-  border-radius: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-}
-
-.v-cardmini i {
-  display: block;
-  height: 46px;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.18);
-  margin-bottom: 7px;
-}
-
-.v-cardmini b {
-  display: block;
-  height: 6px;
-  width: 70%;
-  border-radius: 99px;
-  background: rgba(255, 255, 255, 0.5);
-}
-
-.v-spark {
-  font-size: 2.2rem;
-  letter-spacing: 0.1em;
-  opacity: 0.8;
+  opacity: 0.75;
 }
 
 /* ---------- footer ---------- */
 .foot {
   margin-top: 6rem;
   padding-top: 1.4rem;
-  border-top: 1px solid var(--line);
-  color: rgba(255, 255, 255, 0.5);
+  border-top: 2px solid var(--ink);
+  color: var(--muted);
   font-size: 0.9rem;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+
+.foot a {
+  font-weight: 500;
+  color: var(--ink);
+  border-bottom: 2px solid var(--orange);
 }
 
 .foot a:hover {
-  color: #fff;
+  background: var(--orange);
+}
+
+.foot .by {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.25rem;
+  color: var(--ink);
 }
 
 /* ---------- modal ---------- */
@@ -735,9 +762,9 @@ a.card:hover {
 .modal-backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.66);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgba(11, 11, 11, 0.62);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   animation: fade 0.35s ease;
 }
 
@@ -747,9 +774,10 @@ a.card:hover {
   max-height: calc(100vh - 2.5rem);
   overflow: auto;
   padding: 2rem 2rem 1.8rem;
-  border-radius: 36px;
-  background: var(--light);
+  border-radius: 34px;
+  background: #fff;
   color: var(--ink);
+  border-top: 8px solid var(--orange);
   animation: pop 0.55s var(--ease);
 }
 
@@ -768,35 +796,38 @@ a.card:hover {
 
 .sheet-close {
   position: absolute;
-  top: 1.1rem;
+  top: 1.2rem;
   right: 1.1rem;
   width: 2.4rem;
   height: 2.4rem;
   border: 0;
   border-radius: 50%;
-  background: rgba(0, 0, 0, 0.08);
+  background: var(--ink);
+  color: #fff;
   font-size: 1.4rem;
   line-height: 1;
   cursor: pointer;
-  transition: background 0.2s, transform 0.3s var(--ease);
+  transition: background 0.2s, color 0.2s, transform 0.3s var(--ease);
 }
 
 .sheet-close:hover {
-  background: rgba(0, 0, 0, 0.16);
+  background: var(--orange);
+  color: #000;
   transform: rotate(90deg);
 }
 
 .m-kicker {
   margin: 0 0 0.6rem;
   font-size: 0.74rem;
+  font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  opacity: 0.5;
+  color: var(--orange);
 }
 
 .sheet h2 {
   margin: 0;
-  padding-right: 2.5rem;
+  padding-right: 2.8rem;
   font-size: 2.2rem;
   line-height: 1.05;
   letter-spacing: -0.04em;
@@ -806,13 +837,13 @@ a.card:hover {
   margin: 0.5rem 0 1.2rem;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.82rem;
-  opacity: 0.5;
+  color: var(--muted);
 }
 
 .m-body {
   margin: 0 0 1.3rem;
   font-size: 1.04rem;
-  color: rgba(0, 0, 0, 0.75);
+  color: #2a2926;
 }
 
 .m-meta {
@@ -821,14 +852,15 @@ a.card:hover {
   gap: 1rem;
   margin: 0 0 1.3rem;
   padding: 1rem 0;
-  border-block: 1px solid rgba(0, 0, 0, 0.1);
+  border-block: 1px solid rgba(0, 0, 0, 0.14);
 }
 
 .m-meta dt {
   font-size: 0.7rem;
+  font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  opacity: 0.45;
+  color: var(--muted);
   margin-bottom: 0.25rem;
 }
 
@@ -843,43 +875,151 @@ a.card:hover {
   display: grid;
   gap: 0.35rem;
   font-size: 0.95rem;
-  color: rgba(0, 0, 0, 0.7);
+  color: #2a2926;
 }
 
-.m-link {
-  display: inline-block;
-  padding: 0.8rem 1.2rem;
+/* ---------- mosaic (tile motif) ---------- */
+.mosaic {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+  gap: 8px;
+  min-height: 0;
+}
+
+.mosaic i {
+  grid-column: var(--x) / span var(--w, 1);
+  grid-row: var(--y) / span var(--h, 1);
+  border-radius: 18px;
+  background: var(--ink);
+  transition: background 0.35s var(--ease), transform 0.5s var(--ease);
+}
+
+.mosaic i.o {
+  background: var(--orange);
+}
+
+.mosaic i:hover {
+  background: var(--orange);
+  transform: scale(0.92);
+}
+
+/* ---------- about page ---------- */
+.about-hero {
+  padding: 2.4rem 2.6rem;
+  justify-content: space-between;
+}
+
+.eyebrow {
+  margin: 0 0 1rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--orange);
+}
+
+.about-hero h1 {
+  margin: 0;
+  font-size: clamp(2.1rem, 4.4vw, 3.6rem);
+  line-height: 1.03;
+  letter-spacing: -0.04em;
+}
+
+.about-hero p {
+  margin: 0;
+  max-width: 34rem;
+  font-size: 1.05rem;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.mosaic-card {
+  padding: 1.3rem;
+}
+
+.tile-title {
+  margin: 0;
+  font-size: 1.5rem;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  font-weight: 600;
+}
+
+.tile-copy {
+  margin: 0.5rem 0 0;
+  font-size: 0.98rem;
+  opacity: 0.74;
+  max-width: 28rem;
+}
+
+.about-tile {
+  justify-content: space-between;
+}
+
+.tag {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.card.dark .tag {
+  color: var(--orange);
+}
+
+.step-num {
+  font-size: 3.4rem;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.inside-list {
+  margin: 0.7rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.inside-list li {
+  padding: 0.45rem 0.85rem;
   border-radius: 99px;
-  background: #0a0a0a;
-  color: #fff;
-  font-weight: 500;
-  transition: transform 0.3s var(--ease), background 0.2s;
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  font-size: 0.88rem;
 }
 
-.m-link:hover {
-  background: #262626;
-  transform: translateY(-2px);
+.about-cta {
+  align-items: flex-start;
+  justify-content: space-between;
 }
 
 /* ---------- responsive ---------- */
 @media (max-width: 960px) {
   :root {
-    --row: 132px;
+    --row: 140px;
   }
 
-  .nav {
-    grid-template-columns: 1fr auto;
+  .nav-links .sec-link {
+    display: none;
   }
   .nav-links {
-    display: none;
+    justify-content: flex-end;
   }
 
   .grid > .card {
     grid-column: span 6;
   }
 
-  .hero-card {
+  .hero-card,
+  .about-hero {
     grid-column: 1 / -1;
+    grid-row: span 3;
+  }
+
+  .mosaic-card {
     grid-row: span 3;
   }
 
@@ -892,7 +1032,8 @@ a.card:hover {
   .grid > .card {
     grid-column: 1 / -1;
   }
-  .hero-card {
+  .hero-card,
+  .about-hero {
     padding: 1.8rem 1.5rem;
   }
   .hero-foot {
