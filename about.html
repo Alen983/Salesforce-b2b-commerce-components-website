@@ -40,82 +40,146 @@
     </header>
 
     <main>
-      <section class="hero a-hero">
-        <p class="mono label">( About )</p>
-        <h1 class="big-h">
-          Drag. Drop.<br /><em>Done.</em>
+      <!-- ============ HERO ============ -->
+      <section class="hero" id="top">
+        <canvas id="orb" aria-hidden="true"></canvas>
+        <div class="hero-meta mono">
+          <span>About</span>
+          <span>Open source</span>
+          <span>MIT</span>
+        </div>
+        <h1 class="hero-title">
+          <span class="ln" style="--i: 0"><span>Drag.</span></span>
+          <span class="ln serif" style="--i: 1"><span>Drop. Done.</span></span>
+          <span class="ln" style="--i: 2"><span>Salesforce</span></span>
+          <span class="ln serif" style="--i: 3"><span>B2B, faster.</span></span>
         </h1>
-        <p class="a-lede">
+        <p class="hero-sub">
           The idea is simple: help individuals and businesses easily use
           drag-and-drop components inside the Salesforce B2B Commerce
-          ecosystem — so you spend your time on your storefront, not on
-          rebuilding the same pieces again and again.
+          ecosystem.
+        </p>
+        <a class="scroll-ind mono" href="#manifesto" aria-label="Scroll to content">
+          <span>Scroll</span><i></i>
+        </a>
+      </section>
+
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track" id="ticker"></div>
+      </div>
+
+      <!-- ============ MANIFESTO ============ -->
+      <section class="block manifesto" id="manifesto">
+        <p class="mono label">( Why this exists )</p>
+        <p class="manifesto-text" id="manifesto-text">
+          Stores shouldn’t start from zero. Pick the part you need, drop it
+          onto the page, and publish — so your time goes into the storefront,
+          not into rebuilding the same pieces again and again.
         </p>
       </section>
 
-      <section class="block inv">
-        <div class="cols">
-          <div class="col rv">
-            <p class="mono label">( For individuals )</p>
-            <h3>Pick one. <em>Drop it in.</em></h3>
-            <p>
+      <!-- ============ WHO IT'S FOR ============ -->
+      <section class="chapter inv" id="individuals">
+        <div class="chapter-grid">
+          <div class="ch-head">
+            <span class="ch-num">01</span>
+            <h2 class="ch-title">For <em>individuals.</em></h2>
+            <p class="ch-blurb">
               Admins, consultants and developers: choose the component you
               need, drop it on the page in Experience Builder, and publish.
             </p>
           </div>
-          <div class="col rv" style="--d: 90ms">
-            <p class="mono label">( For businesses )</p>
-            <h3>Procurement controls, <em>without the long build.</em></h3>
-            <p>
-              Dealers, distributors and manufacturers can add credit limits,
-              cancellations, recurring orders and contract pricing to a B2B
-              store faster.
-            </p>
-          </div>
-          <div class="col rv" style="--d: 180ms">
-            <p class="mono label">( Inside Salesforce )</p>
-            <h3>Native. <em>Nothing external.</em></h3>
-            <p>
-              Built as Lightning Web Components with matching Apex, flows and
-              permission sets — they live in your org.
-            </p>
+          <div class="ch-body">
+            <div class="rows">
+              <div class="row static rv"><span class="r-n">01</span><span class="r-name">Pick one</span><span class="r-tease">Search the component by name in Experience Builder.</span><span class="r-arr" aria-hidden="true">↗</span></div>
+              <div class="row static rv" style="--d: 60ms"><span class="r-n">02</span><span class="r-name">Drop it in</span><span class="r-tease">Drag it onto the page and set its properties.</span><span class="r-arr" aria-hidden="true">↗</span></div>
+              <div class="row static rv" style="--d: 120ms"><span class="r-n">03</span><span class="r-name">Publish</span><span class="r-tease">Go live — no custom build needed for the basics.</span><span class="r-arr" aria-hidden="true">↗</span></div>
+            </div>
           </div>
         </div>
       </section>
 
-      <section class="block">
+      <section class="chapter flip" id="businesses">
+        <div class="chapter-grid">
+          <div class="ch-head">
+            <span class="ch-num">02</span>
+            <h2 class="ch-title">For <em>businesses.</em></h2>
+            <p class="ch-blurb">
+              Dealers, distributors and manufacturers can add procurement
+              controls to a B2B store faster.
+            </p>
+          </div>
+          <div class="ch-body">
+            <div class="rows">
+              <div class="row static rv"><span class="r-n">01</span><span class="r-name">Credit limits</span><span class="r-tease">Show used and available PO credit at checkout.</span><span class="r-arr" aria-hidden="true">↗</span></div>
+              <div class="row static rv" style="--d: 60ms"><span class="r-n">02</span><span class="r-name">Cancellations</span><span class="r-tease">Buyers request, admins decide, credit restores.</span><span class="r-arr" aria-hidden="true">↗</span></div>
+              <div class="row static rv" style="--d: 120ms"><span class="r-n">03</span><span class="r-name">Recurring orders</span><span class="r-tease">Turn past orders into a delivery schedule.</span><span class="r-arr" aria-hidden="true">↗</span></div>
+              <div class="row static rv" style="--d: 180ms"><span class="r-n">04</span><span class="r-name">Contract pricing</span><span class="r-tease">Negotiated catalog and prices per buyer.</span><span class="r-arr" aria-hidden="true">↗</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter inv" id="inside">
+        <div class="chapter-grid">
+          <div class="ch-head">
+            <span class="ch-num">03</span>
+            <h2 class="ch-title">Inside <em>Salesforce.</em></h2>
+            <p class="ch-blurb">
+              Built as Lightning Web Components with matching Apex, flows and
+              permission sets — they live in your org. Nothing external to host.
+            </p>
+          </div>
+          <div class="ch-body">
+            <div class="rows">
+              <div class="row static rv"><span class="r-n">21</span><span class="r-name">Lightning Web Components</span><span class="r-tease">Drag-and-drop UI for Experience Cloud and App Builder.</span><span class="r-arr" aria-hidden="true">↗</span></div>
+              <div class="row static rv" style="--d: 60ms"><span class="r-n">37</span><span class="r-name">Apex classes</span><span class="r-tease">Controllers and tests behind every component.</span><span class="r-arr" aria-hidden="true">↗</span></div>
+              <div class="row static rv" style="--d: 120ms"><span class="r-n">17</span><span class="r-name">Flows</span><span class="r-tease">Automation for cancellations, credit and orders.</span><span class="r-arr" aria-hidden="true">↗</span></div>
+              <div class="row static rv" style="--d: 180ms"><span class="r-n">MIT</span><span class="r-name">Open source</span><span class="r-tease">Fork it, adapt it, ship it.</span><span class="r-arr" aria-hidden="true">↗</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ HOW TO USE ============ -->
+      <section class="block how" id="how">
         <p class="mono label">( How to use it )</p>
-        <h2 class="big-h sm">Three steps. <em>That’s all.</em></h2>
-        <div class="a-steps">
-          <div class="rv">
-            <span class="mono">01</span>
-            <b>Deploy</b>
+        <h2 class="big-h">Three steps. <em>That’s all.</em></h2>
+        <div class="flow three" id="flow">
+          <div class="flow-line"><i id="flow-fill"></i></div>
+          <div class="node">
+            <span class="mono">01</span><h3>Deploy</h3>
             <p>Deploy the pack, or only the components you need, to your org.</p>
           </div>
-          <div class="rv" style="--d: 90ms">
-            <span class="mono">02</span>
-            <b>Search</b>
+          <div class="node">
+            <span class="mono">02</span><h3>Search</h3>
             <p>In Experience Builder, search the component’s Master Label.</p>
           </div>
-          <div class="rv" style="--d: 180ms">
-            <span class="mono">03</span>
-            <b>Drop &amp; publish</b>
+          <div class="node">
+            <span class="mono">03</span><h3>Drop &amp; publish</h3>
             <p>Drag it onto the page, set any properties, and publish.</p>
           </div>
         </div>
       </section>
 
-      <section class="block inv credits-lite">
-        <a class="final" href="./">
+      <!-- ============ CREDITS ============ -->
+      <section class="block inv credits" id="credits">
+        <a class="final" href="./#universe">
           <span class="serif">See the components.</span><b aria-hidden="true">→</b>
         </a>
+        <dl class="credit-list mono">
+          <div><dt>Design &amp; build</dt><dd>Alen</dd></div>
+          <div><dt>Platform</dt><dd>Salesforce B2B Commerce on Experience Cloud (LWR)</dd></div>
+          <div><dt>Type</dt><dd>Space Grotesk, Instrument Serif, Space Mono</dd></div>
+          <div><dt>License</dt><dd>MIT</dd></div>
+        </dl>
         <footer class="foot mono">
-          <span>© <span id="yr">2026</span> Alen · MIT</span>
+          <span>© <span id="yr">2026</span> Alen</span>
           <span>Independent open-source project · not affiliated with Salesforce</span>
         </footer>
       </section>
     </main>
 
-    <script src="main.js"></script>
+    <script src="data.js"></script>    <script src="main.js"></script>
   </body>
 </html>
