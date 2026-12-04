@@ -51,7 +51,7 @@ const SECTIONS = [
           "Surfaces the same credit snapshot on checkout, before a purchase-order order is placed.",
         drop: "Checkout",
         backed: "DealerCreditController",
-        c: 5, r: 2, theme: "orange", big: true, visual: V.within,
+        c: 5, r: 2, theme: "light", big: true, visual: V.within,
       },
     ],
   },
@@ -68,7 +68,7 @@ const SECTIONS = [
           "Eligibility check, reason picklist, comments, policy link and pending/success banners. Creates a Case with order and product context.",
         drop: "Order Summary detail",
         backed: "OrderCancellationController + flows",
-        c: 5, r: 2, theme: "orange", big: true, visual: V.request,
+        c: 5, r: 2, theme: "light", big: true, visual: V.request,
       },
       {
         id: "caseCancellationDecision",
@@ -105,7 +105,7 @@ const SECTIONS = [
           "Upcoming recurring deliveries grouped by frequency, with product name, quantity, price and next delivery date.",
         drop: "My Account, Home",
         backed: "RecurringOrderController + Recurring_Contract__c",
-        c: 7, r: 2, theme: "orange", big: true, visual: V.calendar,
+        c: 7, r: 2, theme: "light", big: true, visual: V.calendar,
       },
     ],
   },
@@ -121,7 +121,7 @@ const SECTIONS = [
         detail: "A card view of the buyer’s active negotiated contract.",
         drop: "Contract / My Account",
         backed: "ContractStoreController",
-        c: 6, r: 2, theme: "orange", big: true, visual: V.status,
+        c: 6, r: 2, theme: "light", big: true, visual: V.status,
       },
       {
         id: "contractAccess",
@@ -175,7 +175,7 @@ const SECTIONS = [
         detail: "Company profile context for the logged-in buyer’s account.",
         drop: "Account / contract pages",
         backed: "ContractStoreController",
-        c: 4, r: 1, theme: "dark",
+        c: 4, r: 1, theme: "light",
       },
       {
         id: "accountSummary",
@@ -184,7 +184,7 @@ const SECTIONS = [
         detail: "A compact account summary for the logged-in buyer.",
         drop: "My Account",
         backed: "ContractStoreController",
-        c: 4, r: 1, theme: "light",
+        c: 4, r: 1, theme: "dark",
       },
       {
         id: "recentOrders",
@@ -193,7 +193,7 @@ const SECTIONS = [
         detail: "Recent orders for the contract buyer’s context.",
         drop: "My Account / Home",
         backed: "ContractStoreController",
-        c: 4, r: 1, theme: "dark",
+        c: 4, r: 1, theme: "light",
       },
     ],
   },
@@ -229,7 +229,7 @@ const SECTIONS = [
           "Early-access and launch countdown with exclusive release messaging on product detail.",
         drop: "Product detail",
         backed: "ProductLaunchStatusController",
-        c: 4, r: 1, theme: "orange",
+        c: 4, r: 1, theme: "dark",
       },
       {
         id: "checkoutInventoryAssistant",
@@ -239,7 +239,7 @@ const SECTIONS = [
           "Analyzes cart inventory, surfaces shortages and helps resolve them with alternatives or quantity fixes.",
         drop: "Cart / Checkout",
         backed: "CheckoutValidationController + cart APIs",
-        c: 6, r: 2, theme: "dark", big: true, visual: V.stock,
+        c: 6, r: 2, theme: "light", big: true, visual: V.stock,
       },
       {
         id: "dealerProductCard",
@@ -249,7 +249,7 @@ const SECTIONS = [
           "Storefront product card for category and search grids. Bind the item from the product data provider.",
         drop: "Category / search results",
         backed: "Experience Builder product data provider",
-        c: 6, r: 1, theme: "light",
+        c: 6, r: 1, theme: "dark",
       },
       {
         id: "dealerCardEnhancer",
@@ -258,7 +258,7 @@ const SECTIONS = [
         detail: "Enhances product card presentation on commerce listing pages.",
         drop: "Category / search layouts",
         backed: "Experience Builder listing layouts",
-        c: 6, r: 1, theme: "dark",
+        c: 6, r: 1, theme: "light",
       },
     ],
   },
@@ -269,7 +269,7 @@ const SECTIONS = [
    ============================================================ */
 const mount = document.getElementById("sections");
 
-SECTIONS.forEach((s, si) => {
+if (mount) SECTIONS.forEach((s, si) => {
   const sec = document.createElement("section");
   sec.className = "sec";
   sec.id = s.id;
@@ -314,6 +314,73 @@ SECTIONS.forEach((s, si) => {
 });
 
 /* ============================================================
+   Scroll reveal
+   ============================================================ */
+const cards = Array.from(document.querySelectorAll(".card"));
+
+document.querySelectorAll(".hero > .card").forEach((el, i) => {
+  el.style.setProperty("--d", `${i * 90}ms`);
+  requestAnimationFrame(() => el.classList.add("in"));
+});
+
+const io = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      const idx = Array.from(el.parentElement.children).indexOf(el);
+      el.style.setProperty("--d", `${(idx % 4) * 80}ms`);
+      el.classList.add("in");
+      io.unobserve(el);
+    });
+  },
+  { threshold: 0.12 }
+);
+document.querySelectorAll(".sec .card").forEach((el) => io.observe(el));
+
+/* ============================================================
+   Pointer spotlight on cards
+   ============================================================ */
+let px = -999;
+let py = -999;
+let queued = false;
+
+function paintSpotlight() {
+  queued = false;
+  const vh = window.innerHeight;
+  for (const card of cards) {
+    const r = card.getBoundingClientRect();
+    if (r.bottom < -200 || r.top > vh + 200) continue;
+    card.style.setProperty("--mx", `${px - r.left}px`);
+    card.style.setProperty("--my", `${py - r.top}px`);
+  }
+}
+
+window.addEventListener(
+  "pointermove",
+  (e) => {
+    px = e.clientX;
+    py = e.clientY;
+    if (!queued) {
+      queued = true;
+      requestAnimationFrame(paintSpotlight);
+    }
+  },
+  { passive: true }
+);
+
+window.addEventListener(
+  "scroll",
+  () => {
+    if (px > -900 && !queued) {
+      queued = true;
+      requestAnimationFrame(paintSpotlight);
+    }
+  },
+  { passive: true }
+);
+
+/* ============================================================
    Modal
    ============================================================ */
 const modal = document.getElementById("modal");
@@ -339,12 +406,132 @@ function closeModal() {
   if (lastFocus) lastFocus.focus();
 }
 
-modal.querySelectorAll("[data-close]").forEach((el) =>
+if (modal) modal.querySelectorAll("[data-close]").forEach((el) =>
   el.addEventListener("click", closeModal)
 );
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && !modal.hidden) closeModal();
+  if (e.key === "Escape" && modal && !modal.hidden) closeModal();
 });
+
+/* ============================================================
+   Cursor ripple — smooth follower + water rings as you move
+   ============================================================ */
+(function ripple() {
+  const canvas = document.getElementById("ripple");
+  if (!canvas || window.matchMedia("(pointer: coarse)").matches) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const ctx = canvas.getContext("2d");
+  let W = 0;
+  let H = 0;
+  let dpr = 1;
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth;
+    H = window.innerHeight;
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+  window.addEventListener("resize", resize);
+
+  const rings = [];
+  const mouse = { x: W / 2, y: H / 2, seen: false };
+  const follow = { x: W / 2, y: H / 2, r: 12, targetR: 12 };
+  let last = { x: -999, y: -999 };
+  let lastT = performance.now();
+
+  function spawn(x, y, max, a) {
+    rings.push({ x, y, r: 2, max, a });
+    if (rings.length > 40) rings.shift();
+  }
+
+  window.addEventListener(
+    "pointermove",
+    (e) => {
+      const now = performance.now();
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+      if (!mouse.seen) {
+        mouse.seen = true;
+        follow.x = e.clientX;
+        follow.y = e.clientY;
+      }
+      const dx = e.clientX - last.x;
+      const dy = e.clientY - last.y;
+      const dist = Math.hypot(dx, dy);
+      if (dist > 26) {
+        const speed = dist / Math.max(now - lastT, 1);
+        spawn(e.clientX, e.clientY, 70 + Math.min(speed * 38, 90), 0.55);
+        last = { x: e.clientX, y: e.clientY };
+        lastT = now;
+      }
+    },
+    { passive: true }
+  );
+
+  window.addEventListener("pointerdown", (e) => {
+    spawn(e.clientX, e.clientY, 190, 0.9);
+    setTimeout(() => spawn(e.clientX, e.clientY, 130, 0.7), 90);
+    setTimeout(() => spawn(e.clientX, e.clientY, 80, 0.5), 180);
+  });
+
+  document.addEventListener("pointerover", (e) => {
+    const hot = e.target.closest && e.target.closest("[role='button'], a, button");
+    follow.targetR = hot ? 30 : 12;
+  });
+
+  document.addEventListener("pointerleave", () => {
+    mouse.seen = false;
+  });
+
+  function frame() {
+    ctx.clearRect(0, 0, W, H);
+
+    if (mouse.seen) {
+      follow.x += (mouse.x - follow.x) * 0.2;
+      follow.y += (mouse.y - follow.y) * 0.2;
+      follow.r += (follow.targetR - follow.r) * 0.16;
+
+      ctx.lineWidth = 1.4;
+      ctx.strokeStyle = "rgba(255,255,255,0.95)";
+      ctx.beginPath();
+      ctx.arc(follow.x, follow.y, follow.r, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.fillStyle = "#fff";
+      ctx.beginPath();
+      ctx.arc(mouse.x, mouse.y, 2.6, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    for (let i = rings.length - 1; i >= 0; i--) {
+      const g = rings[i];
+      g.r += (g.max - g.r) * 0.055 + 0.35;
+      g.a *= 0.945;
+      if (g.a < 0.012) {
+        rings.splice(i, 1);
+        continue;
+      }
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = `rgba(255,255,255,${g.a})`;
+      ctx.beginPath();
+      ctx.arc(g.x, g.y, g.r, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = `rgba(255,255,255,${g.a * 0.5})`;
+      ctx.beginPath();
+      ctx.arc(g.x, g.y, g.r * 0.62, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
 
 /* ============================================================
    Particle globe — leans toward the cursor
@@ -412,7 +599,7 @@ document.addEventListener("keydown", (e) => {
       const y2 = p.y * cosB - z1 * sinB;
       const z2 = p.y * sinB + z1 * cosB;
       const depth = (z2 + 1) / 2;
-      ctx.fillStyle = `rgba(11,11,11,${0.1 + depth * 0.9})`;
+      ctx.fillStyle = `rgba(255,255,255,${0.12 + depth * 0.88})`;
       ctx.beginPath();
       ctx.arc(cx + x1 * R, cy + y2 * R, 0.6 + depth * 1.35, 0, Math.PI * 2);
       ctx.fill();
@@ -421,4 +608,3 @@ document.addEventListener("keydown", (e) => {
   }
   frame();
 })();
-

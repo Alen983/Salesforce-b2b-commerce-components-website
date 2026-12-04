@@ -3,12 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Salesforce B2B Commerce Components — Alen</title>
+    <title>Salesforce B2B Commerce Components</title>
     <meta
       name="description"
       content="Drag-and-drop Lightning Web Components for Salesforce B2B Commerce — PO credit, cancellation, recurring orders, and contract catalog."
     />
-    <meta name="theme-color" content="#0b0b0b" />
+    <meta name="theme-color" content="#000000" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
@@ -25,13 +25,13 @@
 
     <header class="nav-wrap">
       <div class="nav">
-        <a class="logo" href="./" aria-label="Alen — home">Alen</a>
+        <a class="logo" href="#top" aria-label="Alen — home">Alen</a>
         <nav class="nav-links" aria-label="Primary">
-          <a class="sec-link" href="#credit">Credit</a>
-          <a class="sec-link" href="#cancel">Cancellation</a>
-          <a class="sec-link" href="#recurring">Recurring</a>
-          <a class="sec-link" href="#contracts">Contracts</a>
-          <a class="sec-link" href="#catalog">Catalog</a>
+          <a href="#credit">Credit</a>
+          <a href="#cancel">Cancellation</a>
+          <a href="#recurring">Recurring</a>
+          <a href="#contracts">Contracts</a>
+          <a href="#catalog">Catalog</a>
           <a href="about.html">About</a>
         </nav>
         <a
@@ -40,15 +40,15 @@
           target="_blank"
           rel="noopener"
         >
-          Get the pack ↗
+          Get the pack <span aria-hidden="true">↗</span>
         </a>
       </div>
     </header>
 
     <main class="wrap" id="top">
       <section class="grid hero" aria-label="Introduction">
-        <article class="card dark hero-card" style="--c: 7; --r: 3">
-          <h1>Components<br />that drop in.<br />Commerce<br />that <span class="hl">lasts.</span></h1>
+        <article class="card light hero-card" style="--c: 7; --r: 3">
+          <h1>Components<br />that drop in.<br />Commerce<br />that lasts.</h1>
           <div class="hero-foot">
             <p>
               Drag-and-drop Lightning Web Components for Salesforce B2B
@@ -60,7 +60,7 @@
         </article>
 
         <a
-          class="card orange cta-card"
+          class="card light cta-card"
           style="--c: 5; --r: 1"
           href="https://github.com/Alen983/Salesforce-b2b-commerce-components"
           target="_blank"
@@ -71,30 +71,24 @@
           <span class="big-arrow" aria-hidden="true">↗</span>
         </a>
 
-        <article class="card light globe-card" style="--c: 5; --r: 2" aria-hidden="true">
+        <article class="card dark globe-card" style="--c: 5; --r: 2" aria-hidden="true">
           <canvas id="globe"></canvas>
         </article>
 
         <article class="card dark stat" style="--c: 4; --r: 1">
           <span class="plus">+</span>
-          <div>
-            <strong>21</strong>
-            <p>Drop-in components</p>
-          </div>
+          <strong>21</strong>
+          <p>Drop-in components</p>
         </article>
         <article class="card light stat" style="--c: 4; --r: 1">
           <span class="plus">+</span>
-          <div>
-            <strong>2</strong>
-            <p>Builders — Experience &amp; App</p>
-          </div>
+          <strong>2</strong>
+          <p>Builders — Experience &amp; App</p>
         </article>
         <article class="card dark stat" style="--c: 4; --r: 1">
           <span class="plus">+</span>
-          <div>
-            <strong>MIT</strong>
-            <p>Open source, ready to fork</p>
-          </div>
+          <strong>MIT</strong>
+          <p>Open source, ready to fork</p>
         </article>
       </section>
 
@@ -132,16 +126,15 @@
           <li>Drag onto the page → <b>Publish</b></li>
         </ol>
         <a
-          class="btn"
+          class="m-link"
           href="https://github.com/Alen983/Salesforce-b2b-commerce-components"
           target="_blank"
           rel="noopener"
-          >View source on GitHub <span class="arr">↗</span></a
+          >View source on GitHub ↗</a
         >
       </div>
     </div>
 
     <script src="app.js"></script>
-    <script src="common.js"></script>
   </body>
 </html>
