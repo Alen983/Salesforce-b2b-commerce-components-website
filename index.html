@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Salesforce B2B Commerce Components</title>
+    <title>Salesforce B2B Commerce Components — Alen</title>
     <meta
       name="description"
       content="Drag-and-drop Lightning Web Components for Salesforce B2B Commerce — PO credit, cancellation, recurring orders, and contract catalog."
@@ -15,110 +15,343 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="site.css" />
   </head>
   <body>
     <canvas id="ripple" aria-hidden="true"></canvas>
+    <div class="progress" id="progress" aria-hidden="true"></div>
 
-    <header class="nav-wrap">
-      <div class="nav">
-        <a class="logo" href="#top" aria-label="Alen — home">Alen</a>
-        <nav class="nav-links" aria-label="Primary">
-          <a href="#credit">Credit</a>
-          <a href="#cancel">Cancellation</a>
-          <a href="#recurring">Recurring</a>
-          <a href="#contracts">Contracts</a>
-          <a href="#catalog">Catalog</a>
-          <a href="about.html">About</a>
-        </nav>
+    <header class="nav">
+      <a class="logo" href="#top" aria-label="Alen — home">Alen</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="hide-s" href="#chapters">Work</a>
+        <a class="hide-s" href="#universe">Components</a>
         <a
-          class="nav-cta"
+          href="https://github.com/Alen983/Salesforce-b2b-commerce-components"
+          target="_blank"
+          rel="noopener"
+          >GitHub ↗</a
+        >
+        <a href="about.html">About</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- ============ HERO ============ -->
+      <section class="hero" id="top">
+        <canvas id="orb" aria-hidden="true"></canvas>
+        <div class="hero-meta mono">
+          <span>Open-source pack</span>
+          <span>v1.0.0</span>
+          <span>21 components</span>
+        </div>
+        <h1 class="hero-title">
+          <span class="ln" style="--i: 0"><span>Components</span></span>
+          <span class="ln serif" style="--i: 1"><span>that drop in.</span></span>
+          <span class="ln" style="--i: 2"><span>Commerce</span></span>
+          <span class="ln serif" style="--i: 3"><span>that lasts.</span></span>
+        </h1>
+        <p class="hero-sub">
+          Drag-and-drop Lightning Web Components for Salesforce B2B Commerce —
+          credit, cancellation, recurring orders, contracts and catalog assist.
+        </p>
+        <a class="scroll-ind mono" href="#manifesto" aria-label="Scroll to content">
+          <span>Scroll</span><i></i>
+        </a>
+      </section>
+
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track" id="ticker"></div>
+      </div>
+
+      <!-- ============ MANIFESTO ============ -->
+      <section class="block manifesto" id="manifesto">
+        <p class="mono label">( Manifesto )</p>
+        <p class="manifesto-text" id="manifesto-text">
+          Every B2B store rebuilds the same things. Credit limits. Cancellations.
+          Repeat orders. Contract prices. We built them once — as native
+          Lightning components you drag onto a page, and publish.
+        </p>
+      </section>
+
+      <!-- ============ UNIVERSE ============ -->
+      <section class="block universe" id="universe">
+        <div class="uni-head">
+          <p class="mono label">( The component universe )</p>
+          <h2 class="big-h">Twenty-one <em>components.</em><br />One system.</h2>
+        </div>
+        <div class="uni-stage">
+          <canvas id="uni" aria-hidden="true"></canvas>
+          <div class="uni-legend mono" id="uni-legend"></div>
+          <p class="uni-hint mono">Hover to explore · click a node for details</p>
+        </div>
+      </section>
+
+      <!-- ============ CHAPTERS ============ -->
+      <div id="chapters">
+        <!-- 01 credit -->
+        <section class="chapter inv" id="credit">
+          <div class="chapter-grid">
+            <div class="ch-head">
+              <span class="ch-num">01</span>
+              <h2 class="ch-title">Credit, <em>in view.</em></h2>
+              <p class="ch-blurb">
+                Dealer PO limits — used and available — on account pages and at checkout.
+              </p>
+            </div>
+            <div class="ch-body">
+              <div class="demo" id="demo-credit">
+                <div class="demo-top mono">
+                  <span>Credit Checkout Validator</span><span>Try it</span>
+                </div>
+                <label class="field">
+                  <span class="mono">PO order amount</span>
+                  <output id="credit-amt-out">$18,500</output>
+                  <input id="credit-amt" type="range" min="1000" max="60000" step="500" value="18500" />
+                </label>
+                <div class="meter" aria-hidden="true">
+                  <i class="m-used" id="credit-used"></i><i class="m-order" id="credit-order"></i>
+                </div>
+                <dl class="kv" id="credit-kv"></dl>
+                <p class="verdict" id="credit-verdict" role="status"></p>
+              </div>
+              <div class="rows" data-sec="credit"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 02 cancel -->
+        <section class="chapter flip" id="cancel">
+          <div class="chapter-grid">
+            <div class="ch-head">
+              <span class="ch-num">02</span>
+              <h2 class="ch-title">Cancel, <em>with control.</em></h2>
+              <p class="ch-blurb">
+                Buyers request. Admins approve or reject. Credit restores through automation.
+              </p>
+            </div>
+            <div class="ch-body">
+              <div class="demo" id="demo-cancel">
+                <div class="demo-top mono">
+                  <span>Order Cancellation Request</span><span>Try it</span>
+                </div>
+                <div class="field-row">
+                  <label class="field">
+                    <span class="mono">Order status</span>
+                    <select id="cancel-status">
+                      <option value="Pending">Pending</option>
+                      <option value="Processing">Processing</option>
+                      <option value="Shipped">Shipped</option>
+                    </select>
+                  </label>
+                  <label class="field">
+                    <span class="mono">Reason</span>
+                    <select id="cancel-reason">
+                      <option>Ordered by mistake</option>
+                      <option>Found a better price</option>
+                      <option>Delivery too slow</option>
+                    </select>
+                  </label>
+                </div>
+                <ol class="steps" id="cancel-steps">
+                  <li data-s="1"><b>Buyer requests</b><span>Case created with order context</span></li>
+                  <li data-s="2"><b>Admin decides</b><span>Approve or reject on the Case</span></li>
+                  <li data-s="3"><b>Credit restores</b><span>Flow returns PO credit</span></li>
+                </ol>
+                <div class="actions" id="cancel-actions">
+                  <button class="btn" type="button" id="cancel-go">Request cancellation</button>
+                </div>
+                <p class="verdict" id="cancel-verdict" role="status"></p>
+              </div>
+              <div class="rows" data-sec="cancel"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 03 recurring -->
+        <section class="chapter inv" id="recurring">
+          <div class="chapter-grid">
+            <div class="ch-head">
+              <span class="ch-num">03</span>
+              <h2 class="ch-title">Orders <em>that repeat.</em></h2>
+              <p class="ch-blurb">Turn any past order into a schedule and see what ships next.</p>
+            </div>
+            <div class="ch-body">
+              <div class="demo" id="demo-recur">
+                <div class="demo-top mono">
+                  <span>Recur Order → Upcoming Deliveries</span><span>Try it</span>
+                </div>
+                <div class="seg" id="recur-seg" role="radiogroup" aria-label="Frequency">
+                  <button type="button" role="radio" data-d="7" aria-checked="false">Weekly</button>
+                  <button type="button" role="radio" data-d="14" aria-checked="false">Every 2 weeks</button>
+                  <button type="button" role="radio" data-d="30" aria-checked="true">Monthly</button>
+                  <button type="button" role="radio" data-d="60" aria-checked="false">Every 60 days</button>
+                </div>
+                <div class="dates" id="recur-dates"></div>
+                <p class="verdict" id="recur-verdict" role="status"></p>
+              </div>
+              <div class="rows" data-sec="recurring"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 04 contracts -->
+        <section class="chapter flip" id="contracts">
+          <div class="chapter-grid">
+            <div class="ch-head">
+              <span class="ch-num">04</span>
+              <h2 class="ch-title">Negotiated <em>buying.</em></h2>
+              <p class="ch-blurb">
+                Everything a contract buyer needs — status, access, usage, catalog and price.
+              </p>
+            </div>
+            <div class="ch-body">
+              <div class="demo" id="demo-contract">
+                <div class="demo-top mono">
+                  <span>Contract Product Price</span><span>Try it</span>
+                </div>
+                <label class="field">
+                  <span class="mono">Quantity</span>
+                  <output id="contract-qty-out">120 units</output>
+                  <input id="contract-qty" type="range" min="1" max="500" step="1" value="120" />
+                </label>
+                <dl class="kv" id="contract-kv"></dl>
+                <p class="verdict" id="contract-verdict" role="status"></p>
+              </div>
+              <div class="rows" data-sec="contracts"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 05 catalog -->
+        <section class="chapter inv" id="catalog">
+          <div class="chapter-grid">
+            <div class="ch-head">
+              <span class="ch-num">05</span>
+              <h2 class="ch-title">Catalog <em>&amp; checkout assist.</em></h2>
+              <p class="ch-blurb">Rewards, specs, launches and stock help where buyers decide.</p>
+            </div>
+            <div class="ch-body">
+              <div class="demo" id="demo-tier">
+                <div class="demo-top mono">
+                  <span>Procurement Benefits</span><span>Try it</span>
+                </div>
+                <label class="field">
+                  <span class="mono">Annual spend</span>
+                  <output id="tier-out">$140,000</output>
+                  <input id="tier-spend" type="range" min="0" max="400000" step="5000" value="140000" />
+                </label>
+                <div class="tiers" id="tier-cells">
+                  <div data-t="0"><b>Basic</b><span>5%</span></div>
+                  <div data-t="1"><b>Premium</b><span>10%</span></div>
+                  <div data-t="2"><b>Elite</b><span>15%</span></div>
+                </div>
+                <div class="meter" aria-hidden="true"><i class="m-used" id="tier-bar"></i></div>
+                <p class="verdict" id="tier-verdict" role="status"></p>
+              </div>
+              <div class="rows" data-sec="catalog"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ============ HOW IT WORKS ============ -->
+      <section class="block how" id="how">
+        <p class="mono label">( How it works )</p>
+        <h2 class="big-h">Drop it in. <em>It just works.</em></h2>
+        <div class="flow" id="flow">
+          <div class="flow-line"><i id="flow-fill"></i></div>
+          <div class="node">
+            <span class="mono">01</span><h3>Experience Builder</h3>
+            <p>Search the component, drag it onto the page, set its properties, publish.</p>
+          </div>
+          <div class="node">
+            <span class="mono">02</span><h3>Lightning Web Component</h3>
+            <p>A native UI that runs inside your org — nothing external to host.</p>
+          </div>
+          <div class="node">
+            <span class="mono">03</span><h3>Apex controller</h3>
+            <p>Server logic and tests for credit, cancellations, contracts and orders.</p>
+          </div>
+          <div class="node">
+            <span class="mono">04</span><h3>Data &amp; flows</h3>
+            <p>Accounts, orders, Cases and contracts — with flows and permission sets.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ OPEN SOURCE ============ -->
+      <section class="block inv oss" id="open-source">
+        <div class="oss-grid">
+          <div class="oss-mit" aria-hidden="true">MIT</div>
+          <div>
+            <p class="mono label">( Open source )</p>
+            <h2 class="big-h sm">Fork it, <em>ship it.</em></h2>
+            <p class="oss-copy">
+              The whole pack is open source under the MIT license. Deploy all of it, or just the
+              components you need.
+            </p>
+            <div class="code">
+              <code id="cmd">sf project deploy start -o yourOrgAlias --source-dir force-app</code>
+              <button class="btn" type="button" id="copy">Copy</button>
+            </div>
+            <div class="oss-links">
+              <a
+                class="btn"
+                href="https://github.com/Alen983/Salesforce-b2b-commerce-components"
+                target="_blank"
+                rel="noopener"
+                >View on GitHub ↗</a
+              >
+              <a
+                class="btn ghost"
+                href="https://github.com/Alen983/Salesforce-b2b-commerce-components/releases/tag/v1.0.0"
+                target="_blank"
+                rel="noopener"
+                >Release v1.0.0 ↗</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CREDITS ============ -->
+      <section class="block credits" id="credits">
+        <a
+          class="final"
           href="https://github.com/Alen983/Salesforce-b2b-commerce-components/releases/tag/v1.0.0"
           target="_blank"
           rel="noopener"
         >
-          Get the pack <span aria-hidden="true">↗</span>
+          <span class="serif">Drop it in.</span><b aria-hidden="true">↗</b>
         </a>
-      </div>
-    </header>
-
-    <main class="wrap" id="top">
-      <section class="grid hero" aria-label="Introduction">
-        <article class="card light hero-card" style="--c: 7; --r: 3">
-          <h1>Components<br />that drop in.<br />Commerce<br />that lasts.</h1>
-          <div class="hero-foot">
-            <p>
-              Drag-and-drop Lightning Web Components for Salesforce B2B
-              Commerce — credit, cancellation, recurring orders, contracts and
-              catalog assist.
-            </p>
-            <a class="underlink" href="#credit">Discover more <span>→</span></a>
-          </div>
-        </article>
-
-        <a
-          class="card light cta-card"
-          style="--c: 5; --r: 1"
-          href="https://github.com/Alen983/Salesforce-b2b-commerce-components"
-          target="_blank"
-          rel="noopener"
-          aria-label="Open the GitHub repository"
-        >
-          <span class="cta-label">View on GitHub</span>
-          <span class="big-arrow" aria-hidden="true">↗</span>
-        </a>
-
-        <article class="card dark globe-card" style="--c: 5; --r: 2" aria-hidden="true">
-          <canvas id="globe"></canvas>
-        </article>
-
-        <article class="card dark stat" style="--c: 4; --r: 1">
-          <span class="plus">+</span>
-          <strong>21</strong>
-          <p>Drop-in components</p>
-        </article>
-        <article class="card light stat" style="--c: 4; --r: 1">
-          <span class="plus">+</span>
-          <strong>2</strong>
-          <p>Builders — Experience &amp; App</p>
-        </article>
-        <article class="card dark stat" style="--c: 4; --r: 1">
-          <span class="plus">+</span>
-          <strong>MIT</strong>
-          <p>Open source, ready to fork</p>
-        </article>
+        <dl class="credit-list mono">
+          <div><dt>Design &amp; build</dt><dd>Alen</dd></div>
+          <div><dt>Platform</dt><dd>Salesforce B2B Commerce on Experience Cloud (LWR)</dd></div>
+          <div><dt>Type</dt><dd>Space Grotesk, Instrument Serif, Space Mono</dd></div>
+          <div><dt>License</dt><dd>MIT</dd></div>
+        </dl>
+        <footer class="foot mono">
+          <span>© <span id="yr">2026</span> Alen</span>
+          <span>Independent open-source project · not affiliated with Salesforce</span>
+        </footer>
       </section>
-
-      <div id="sections"></div>
-
-      <footer class="foot">
-        <p>
-          <a
-            href="https://github.com/Alen983/Salesforce-b2b-commerce-components"
-            target="_blank"
-            rel="noopener"
-            >Salesforce-b2b-commerce-components</a
-          >
-          · v1.0.0 · MIT
-        </p>
-        <p class="by">Built by Alen</p>
-      </footer>
     </main>
 
     <div class="modal" id="modal" hidden>
       <div class="modal-backdrop" data-close></div>
       <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="m-title">
         <button class="sheet-close" type="button" data-close aria-label="Close">×</button>
-        <p class="m-kicker" id="m-kicker"></p>
+        <p class="mono m-kicker" id="m-kicker"></p>
         <h2 id="m-title"></h2>
-        <p class="m-id" id="m-id"></p>
+        <p class="mono m-id" id="m-id"></p>
         <p class="m-body" id="m-body"></p>
         <dl class="m-meta">
-          <div><dt>Drop on</dt><dd id="m-drop"></dd></div>
-          <div><dt>Backed by</dt><dd id="m-backed"></dd></div>
+          <div><dt class="mono">Drop on</dt><dd id="m-drop"></dd></div>
+          <div><dt class="mono">Backed by</dt><dd id="m-backed"></dd></div>
         </dl>
         <ol class="m-steps">
           <li>Open your site in <b>Experience Builder</b></li>
@@ -126,7 +359,7 @@
           <li>Drag onto the page → <b>Publish</b></li>
         </ol>
         <a
-          class="m-link"
+          class="btn"
           href="https://github.com/Alen983/Salesforce-b2b-commerce-components"
           target="_blank"
           rel="noopener"
@@ -135,6 +368,7 @@
       </div>
     </div>
 
-    <script src="app.js"></script>
+    <script src="data.js"></script>
+    <script src="main.js"></script>
   </body>
 </html>

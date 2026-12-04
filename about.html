@@ -8,184 +8,114 @@
       name="description"
       content="Why this exists: to help individuals and businesses easily use drag-and-drop components inside the Salesforce B2B Commerce ecosystem."
     />
-    <meta name="theme-color" content="#0b0b0b" />
+    <meta name="theme-color" content="#000000" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="site.css" />
   </head>
-  <body>
+  <body class="page-about">
     <canvas id="ripple" aria-hidden="true"></canvas>
+    <div class="progress" id="progress" aria-hidden="true"></div>
 
-    <header class="nav-wrap">
-      <div class="nav">
-        <a class="logo" href="./" aria-label="Alen — home">Alen</a>
-        <nav class="nav-links" aria-label="Primary">
-          <a class="sec-link" href="./#credit">Credit</a>
-          <a class="sec-link" href="./#cancel">Cancellation</a>
-          <a class="sec-link" href="./#recurring">Recurring</a>
-          <a class="sec-link" href="./#contracts">Contracts</a>
-          <a class="sec-link" href="./#catalog">Catalog</a>
-          <a href="about.html" aria-current="page">About</a>
-        </nav>
+    <header class="nav">
+      <a class="logo" href="./" aria-label="Alen — home">Alen</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="hide-s" href="./#chapters">Work</a>
+        <a class="hide-s" href="./#universe">Components</a>
         <a
-          class="nav-cta"
-          href="https://github.com/Alen983/Salesforce-b2b-commerce-components/releases/tag/v1.0.0"
+          href="https://github.com/Alen983/Salesforce-b2b-commerce-components"
           target="_blank"
           rel="noopener"
+          >GitHub ↗</a
         >
-          Get the pack ↗
-        </a>
-      </div>
+        <a href="about.html" aria-current="page">About</a>
+      </nav>
     </header>
 
-    <main class="wrap">
-      <section class="grid hero" aria-label="About this project">
-        <article class="card dark about-hero" style="--c: 7; --r: 3">
-          <div>
-            <p class="eyebrow">About this project</p>
-            <h1>Drag-and-drop components for <span class="hl">Salesforce B2B.</span></h1>
-          </div>
-          <p>
-            The idea is simple: help individuals and businesses easily use
-            drag-and-drop components inside the Salesforce B2B Commerce
-            ecosystem — so you spend your time on your storefront, not on
-            rebuilding the same pieces again and again.
-          </p>
-        </article>
+    <main>
+      <section class="hero a-hero">
+        <p class="mono label">( About )</p>
+        <h1 class="big-h">
+          Drag. Drop.<br /><em>Done.</em>
+        </h1>
+        <p class="a-lede">
+          The idea is simple: help individuals and businesses easily use
+          drag-and-drop components inside the Salesforce B2B Commerce
+          ecosystem — so you spend your time on your storefront, not on
+          rebuilding the same pieces again and again.
+        </p>
+      </section>
 
-        <article class="card light mosaic-card" style="--c: 5; --r: 3" aria-hidden="true">
-          <div class="mosaic">
-            <i style="--x: 1; --y: 1"></i>
-            <i style="--x: 2; --y: 1"></i>
-            <i style="--x: 3; --y: 1; --h: 2"></i>
-            <i style="--x: 4; --y: 1; --h: 2"></i>
-            <i style="--x: 1; --y: 2"></i>
-            <i style="--x: 2; --y: 2"></i>
-            <i style="--x: 1; --y: 3"></i>
-            <i style="--x: 2; --y: 3"></i>
-            <i style="--x: 3; --y: 3"></i>
-            <i style="--x: 4; --y: 3"></i>
-            <i style="--x: 1; --y: 4; --h: 2"></i>
-            <i style="--x: 2; --y: 4"></i>
-            <i class="o" style="--x: 3; --y: 4"></i>
-            <i style="--x: 4; --y: 4"></i>
-            <i style="--x: 2; --y: 5"></i>
-            <i style="--x: 3; --y: 5"></i>
-            <i style="--x: 4; --y: 5"></i>
-          </div>
-        </article>
-
-        <article class="card light about-tile" style="--c: 4; --r: 2">
-          <span class="tag">For individuals</span>
-          <div>
-            <h2 class="tile-title">Pick one. Drop it in.</h2>
-            <p class="tile-copy">
+      <section class="block inv">
+        <div class="cols">
+          <div class="col rv">
+            <p class="mono label">( For individuals )</p>
+            <h3>Pick one. <em>Drop it in.</em></h3>
+            <p>
               Admins, consultants and developers: choose the component you
               need, drop it on the page in Experience Builder, and publish.
             </p>
           </div>
-        </article>
-
-        <article class="card dark about-tile" style="--c: 4; --r: 2">
-          <span class="tag">For businesses</span>
-          <div>
-            <h2 class="tile-title">Procurement controls, without the long build.</h2>
-            <p class="tile-copy">
+          <div class="col rv" style="--d: 90ms">
+            <p class="mono label">( For businesses )</p>
+            <h3>Procurement controls, <em>without the long build.</em></h3>
+            <p>
               Dealers, distributors and manufacturers can add credit limits,
               cancellations, recurring orders and contract pricing to a B2B
               store faster.
             </p>
           </div>
-        </article>
-
-        <article class="card light about-tile" style="--c: 4; --r: 2">
-          <span class="tag">Inside Salesforce</span>
-          <div>
-            <h2 class="tile-title">Native, nothing external to host.</h2>
-            <p class="tile-copy">
+          <div class="col rv" style="--d: 180ms">
+            <p class="mono label">( Inside Salesforce )</p>
+            <h3>Native. <em>Nothing external.</em></h3>
+            <p>
               Built as Lightning Web Components with matching Apex, flows and
               permission sets — they live in your org.
             </p>
           </div>
-        </article>
-
-        <article class="card dark about-tile" style="--c: 4; --r: 2">
-          <span class="step-num hl">01</span>
-          <div>
-            <h2 class="tile-title">Deploy</h2>
-            <p class="tile-copy">
-              Deploy the pack, or only the components you need, to your org.
-            </p>
-          </div>
-        </article>
-
-        <article class="card light about-tile" style="--c: 4; --r: 2">
-          <span class="step-num">02</span>
-          <div>
-            <h2 class="tile-title">Search</h2>
-            <p class="tile-copy">
-              In Experience Builder, search the component’s Master Label.
-            </p>
-          </div>
-        </article>
-
-        <article class="card dark about-tile" style="--c: 4; --r: 2">
-          <span class="step-num hl">03</span>
-          <div>
-            <h2 class="tile-title">Drop &amp; publish</h2>
-            <p class="tile-copy">
-              Drag it onto the page, set any properties, and publish.
-            </p>
-          </div>
-        </article>
-
-        <article class="card dark about-tile" style="--c: 8; --r: 2">
-          <span class="tag">What’s inside</span>
-          <div>
-            <h2 class="tile-title">One open pack.</h2>
-            <ul class="inside-list">
-              <li>21 Lightning Web Components</li>
-              <li>Apex controllers &amp; tests</li>
-              <li>Flows</li>
-              <li>Permission sets</li>
-              <li>Experience site metadata</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="card light about-tile" style="--c: 4; --r: 2">
-          <span class="tag">Open source · MIT</span>
-          <div>
-            <h2 class="tile-title">Fork it, adapt it, ship it.</h2>
-            <p class="tile-copy">Browse the components, then grab the code.</p>
-            <p style="display: flex; gap: 0.6rem; flex-wrap: wrap; margin: 1rem 0 0">
-              <a class="btn" href="./">Browse components <span class="arr">→</span></a>
-            </p>
-          </div>
-        </article>
+        </div>
       </section>
 
-      <footer class="foot">
-        <p>
-          <a
-            href="https://github.com/Alen983/Salesforce-b2b-commerce-components"
-            target="_blank"
-            rel="noopener"
-            >Salesforce-b2b-commerce-components</a
-          >
-          · v1.0.0 · MIT
-        </p>
-        <p class="by">Built by Alen</p>
-      </footer>
+      <section class="block">
+        <p class="mono label">( How to use it )</p>
+        <h2 class="big-h sm">Three steps. <em>That’s all.</em></h2>
+        <div class="a-steps">
+          <div class="rv">
+            <span class="mono">01</span>
+            <b>Deploy</b>
+            <p>Deploy the pack, or only the components you need, to your org.</p>
+          </div>
+          <div class="rv" style="--d: 90ms">
+            <span class="mono">02</span>
+            <b>Search</b>
+            <p>In Experience Builder, search the component’s Master Label.</p>
+          </div>
+          <div class="rv" style="--d: 180ms">
+            <span class="mono">03</span>
+            <b>Drop &amp; publish</b>
+            <p>Drag it onto the page, set any properties, and publish.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="block inv credits-lite">
+        <a class="final" href="./">
+          <span class="serif">See the components.</span><b aria-hidden="true">→</b>
+        </a>
+        <footer class="foot mono">
+          <span>© <span id="yr">2026</span> Alen · MIT</span>
+          <span>Independent open-source project · not affiliated with Salesforce</span>
+        </footer>
+      </section>
     </main>
 
-    <script src="app.js"></script>
+    <script src="main.js"></script>
   </body>
 </html>
