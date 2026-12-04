@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Salesforce B2B Commerce Components</title>
+    <meta
+      name="description"
+      content="Drag-and-drop Lightning Web Components for Salesforce B2B Commerce — PO credit, cancellation, recurring orders, and contract catalog."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="top">
+        <a class="logo" href="#" aria-label="Home">
+          <span class="logo-dot"></span>
+          <span class="logo-dot"></span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <a href="#components">Components</a>
+          <a href="#solutions">Solutions</a>
+          <a href="#about">About</a>
+          <a
+            href="https://github.com/Alen983/Salesforce-b2b-commerce-components"
+            target="_blank"
+            rel="noopener"
+            >GitHub</a
+          >
+        </nav>
+        <a
+          class="cta"
+          href="https://github.com/Alen983/Salesforce-b2b-commerce-components/releases/tag/v1.0.0"
+          target="_blank"
+          rel="noopener"
+        >
+          Get the pack
+          <span class="cta-arrow" aria-hidden="true">↗</span>
+        </a>
+      </header>
+
+      <main class="bento" id="components">
+        <article class="tile tile-hero">
+          <h1>Components that drop in.<br />Commerce that lasts.</h1>
+        </article>
+
+        <a
+          class="tile tile-arrow"
+          href="https://github.com/Alen983/Salesforce-b2b-commerce-components"
+          target="_blank"
+          rel="noopener"
+          aria-label="Open GitHub repository"
+        >
+          <span class="big-arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <article class="tile tile-empty" aria-hidden="true"></article>
+
+        <article class="tile tile-globe" aria-hidden="true">
+          <canvas id="globe" width="220" height="220"></canvas>
+        </article>
+
+        <p class="lede">
+          Drag-and-drop Lightning Web Components for Salesforce B2B Commerce
+          Experience Cloud — credit, cancellation, recurring orders, contracts,
+          and catalog assist. Hover a tile. Click for details.
+        </p>
+
+        <a class="discover" href="#solutions">
+          Discover more <span aria-hidden="true">→</span>
+        </a>
+
+        <!-- Component tiles injected by app.js -->
+      </main>
+
+      <section class="solutions" id="solutions">
+        <div class="solutions-inner">
+          <h2>Built for dealer purchasing</h2>
+          <p>
+            One pack for Experience Builder. Search the Master Label, drag onto
+            the page, publish — no custom page coding for placement.
+          </p>
+        </div>
+      </section>
+
+      <section class="about" id="about">
+        <div class="about-grid">
+          <div class="tile about-card">
+            <span class="plus">+</span>
+            <h3>Experience Builder</h3>
+            <p>Storefront pages: Home, Order Detail, Checkout, My Account.</p>
+          </div>
+          <div class="tile about-card">
+            <span class="plus">+</span>
+            <h3>App Builder</h3>
+            <p>Admin Case page for approve / reject cancellation decisions.</p>
+          </div>
+          <div class="tile about-card">
+            <span class="icon-burst" aria-hidden="true">✦</span>
+            <h3>Open pack</h3>
+            <p>
+              MIT-licensed source on GitHub with Apex, flows, and site metadata.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="foot">
+        <p>
+          <a
+            href="https://github.com/Alen983/Salesforce-b2b-commerce-components"
+            target="_blank"
+            rel="noopener"
+            >Salesforce-b2b-commerce-components</a
+          >
+          · v1.0.0
+        </p>
+      </footer>
+    </div>
+
+    <div class="drawer" id="drawer" hidden>
+      <div class="drawer-backdrop" data-close></div>
+      <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+        <button class="drawer-close" type="button" data-close aria-label="Close">
+          ×
+        </button>
+        <p class="drawer-kicker" id="drawer-kicker"></p>
+        <h2 id="drawer-title"></h2>
+        <p class="drawer-label"></p>
+        <dl class="drawer-meta">
+          <div>
+            <dt>Drop on</dt>
+            <dd id="drawer-drop"></dd>
+          </div>
+          <div>
+            <dt>Category</dt>
+            <dd id="drawer-category"></dd>
+          </div>
+        </dl>
+        <p class="drawer-body" id="drawer-body"></p>
+        <p class="drawer-backed" id="drawer-backed"></p>
+        <a
+          class="drawer-link"
+          id="drawer-link"
+          href="https://github.com/Alen983/Salesforce-b2b-commerce-components"
+          target="_blank"
+          rel="noopener"
+          >View on GitHub ↗</a
+        >
+      </aside>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
