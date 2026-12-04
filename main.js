@@ -62,12 +62,7 @@ let lastFocus = null;
 function openModal(c, section, trigger) {
   if (!modal) return;
   lastFocus = trigger || null;
-  const all = SECTIONS.flatMap((s) => s.items);
-  const no = all.findIndex((x) => x.id === c.id) + 1;
-  const si = SECTIONS.indexOf(section) + 1;
-  $("#m-no").textContent = `#${String(no).padStart(3, "0")}`;
-  $("#m-date").textContent = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
-  $("#m-kicker").textContent = `Chapter 0${si} · ${section.title.replace(/\.$/, "")}`;
+  $("#m-kicker").textContent = section.title.replace(/\.$/, "");
   $("#m-title").textContent = c.name;
   $("#m-id").textContent = c.id;
   $("#m-body").textContent = c.detail;
